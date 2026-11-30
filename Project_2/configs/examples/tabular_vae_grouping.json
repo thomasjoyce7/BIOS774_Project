@@ -1,0 +1,55 @@
+{
+  "dataset": "mimic",
+  "objective": "synthetic_generation",
+  "model": "tabular_vae",
+  "rationale": "Static configuration example only, not an LLM decision or an experimental recommendation. Both tabular families are executable; live planning should make its own comparison.",
+  "preprocessing": {
+    "continuous_scaling": "standard",
+    "los_transform": "log1p",
+    "category_encoding": "one_hot_observed",
+    "missing_policy": "mask_observed_loss",
+    "category_smoothing": 0.05,
+    "category_grouping": [
+      {
+        "column": "race",
+        "method": "frequency",
+        "min_count": 3,
+        "min_proportion": 0.02,
+        "manual_mapping": null,
+        "rationale": "Example opt-in grouping of substantive rare labels using training counts only; subgroup detail is lost."
+      }
+    ]
+  },
+  "architecture": {
+    "latent_dim": 4,
+    "hidden_dims": [
+      16,
+      16
+    ],
+    "dropout": 0.1
+  },
+  "training": {
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "max_epochs": 50,
+    "kl_weight": 0.05,
+    "weight_decay": 0.001,
+    "patience": 10,
+    "max_seconds": 120.0
+  },
+  "generation": {
+    "n_samples": 100,
+    "temperature": 1.0,
+    "constraints": "nonnegative_age_los"
+  },
+  "evaluation": {
+    "continuous_metric": "both",
+    "categorical_metric": "total_variation",
+    "associations": "all_pairs",
+    "memorization": "gower"
+  },
+  "downstream_use": "Static example for pipeline development only; no clinical validity, reliable inference, or privacy guarantee.",
+  "imputation": null,
+  "gan": null,
+  "decision_summary": null
+}

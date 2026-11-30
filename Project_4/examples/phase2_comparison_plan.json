@@ -1,0 +1,90 @@
+{
+  "objective_interpretation": "Estimate binary prediction performance in an independent validation population.",
+  "analytical_challenges": [
+    "Missing predictors require train-only imputation.",
+    "Repeated patients require group-disjoint partitions."
+  ],
+  "method_justification": "Fit median imputation and scaling on training rows, then use fixed logistic regression for a simple baseline.",
+  "objective_coverage": "Compute two fresh classifiers on identical training-fitted features, then compare matched validation losses with group bootstrap uncertainty.",
+  "limitations": [
+    "Synthetic demonstration; not evidence of live LLM autonomy or clinical performance."
+  ],
+  "tasks": [
+    {
+      "task_id": "prepare",
+      "module_id": "preprocessing",
+      "depends_on": [],
+      "input_modalities": [
+        "table"
+      ],
+      "decision_owner": "central",
+      "rationale": "Use the selected method to address the scientific objective on explicitly aligned populations.",
+      "parameters": {
+        "method": "median_standard"
+      },
+      "resources": {
+        "wall_seconds": 45,
+        "memory_mb": 1024
+      }
+    },
+    {
+      "task_id": "logistic",
+      "module_id": "classification",
+      "depends_on": [
+        "prepare"
+      ],
+      "input_modalities": [
+        "table"
+      ],
+      "decision_owner": "central",
+      "rationale": "Use the selected method to address the scientific objective on explicitly aligned populations.",
+      "parameters": {
+        "method": "logistic_regression"
+      },
+      "resources": {
+        "wall_seconds": 45,
+        "memory_mb": 1024
+      }
+    },
+    {
+      "task_id": "forest",
+      "module_id": "classification",
+      "depends_on": [
+        "prepare"
+      ],
+      "input_modalities": [
+        "table"
+      ],
+      "decision_owner": "central",
+      "rationale": "Use the selected method to address the scientific objective on explicitly aligned populations.",
+      "parameters": {
+        "method": "random_forest",
+        "n_estimators": 10
+      },
+      "resources": {
+        "wall_seconds": 45,
+        "memory_mb": 1024
+      }
+    },
+    {
+      "task_id": "compare",
+      "module_id": "statistics",
+      "depends_on": [
+        "logistic",
+        "forest"
+      ],
+      "input_modalities": [
+        "table"
+      ],
+      "decision_owner": "central",
+      "rationale": "Use the selected method to address the scientific objective on explicitly aligned populations.",
+      "parameters": {
+        "method": "prediction_comparison"
+      },
+      "resources": {
+        "wall_seconds": 45,
+        "memory_mb": 1024
+      }
+    }
+  ]
+}

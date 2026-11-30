@@ -1,0 +1,197 @@
+{
+  "dataset": {
+    "schema_version": "1.0",
+    "dataset_id": "ptbxl_1_0_3_waveform_or_descriptors",
+    "loader_id": "aligned_numeric",
+    "modalities": [
+      {
+        "name": "ecg",
+        "kind": "numerical",
+        "stage": "preprocessed",
+        "format": "npy",
+        "path": "${BIOS774_DATA_ROOT}/prepared/ptbxl_v1/ecg.npy",
+        "feature_columns": [],
+        "id_column": "sample_id",
+        "ids_path": "${BIOS774_DATA_ROOT}/prepared/ptbxl_v1/ids.csv",
+        "array_key": "X",
+        "image_size": 32,
+        "max_features": 512,
+        "feature_types": {},
+        "sampling_frequency": null,
+        "lead_names": [],
+        "count_assay": null,
+        "representation_group": "ecg",
+        "preprocessing_history": "Phase4 training-fitted deterministic ECG descriptors."
+      },
+      {
+        "name": "demographics",
+        "kind": "numerical",
+        "stage": "preprocessed",
+        "format": "npy",
+        "path": "${BIOS774_DATA_ROOT}/prepared/ptbxl_v1/demographics.npy",
+        "feature_columns": [],
+        "id_column": "sample_id",
+        "ids_path": "${BIOS774_DATA_ROOT}/prepared/ptbxl_v1/ids.csv",
+        "array_key": "X",
+        "image_size": 32,
+        "max_features": 512,
+        "feature_types": {},
+        "sampling_frequency": null,
+        "lead_names": [],
+        "count_assay": null,
+        "representation_group": "demographics",
+        "preprocessing_history": "Age/sex and missingness; Phase4 training-imputed/scaled; age>89 unknown."
+      },
+      {
+        "name": "ecg_waveform",
+        "kind": "time_series",
+        "stage": "raw",
+        "format": "waveform_npy",
+        "path": "${BIOS774_DATA_ROOT}/ptbxl_processed/waveforms.npy",
+        "feature_columns": [],
+        "id_column": "sample_id",
+        "ids_path": "${BIOS774_DATA_ROOT}/prepared/ptbxl_waveform_v1/source_waveform_ids.csv",
+        "array_key": "X",
+        "image_size": 32,
+        "max_features": 512,
+        "feature_types": {},
+        "sampling_frequency": 100,
+        "lead_names": [
+          "I",
+          "II",
+          "III",
+          "AVR",
+          "AVL",
+          "AVF",
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6"
+        ],
+        "count_assay": null,
+        "representation_group": "ecg",
+        "preprocessing_history": "Unnormalized twelve-lead 100Hz waveform; each task fits fresh training-only lead scaling."
+      }
+    ],
+    "metadata_path": "${BIOS774_DATA_ROOT}/prepared/ptbxl_v1/metadata.csv",
+    "id_column": "sample_id",
+    "group_column": "patient_id",
+    "split_column": "split",
+    "batch_column": null,
+    "target": {
+      "kind": "multilabel",
+      "columns": [
+        "NORM",
+        "MI",
+        "STTC",
+        "CD",
+        "HYP"
+      ]
+    },
+    "validation_fraction": 0.25,
+    "preparation_manifest_path": "${BIOS774_DATA_ROOT}/prepared/ptbxl_waveform_v1/manifest.json",
+    "analysis_notes": [
+      "ECG options: ecg_waveform is the raw 100 Hz ten-second signal across all twelve standard leads, modeled jointly by the existing CNN; ecg contains the existing 216 descriptors. Choose either representation explicitly, rather than treating two views of the same ECG as independent modalities.",
+      "Raw waveform plus demographics supports supervised_fusion, contrastive and cross_prediction; ecg_cnn fits an independent supervised ECG-only CNN. Use matched hidden/embedding sizes, batch_size, seed, normalization, epochs and fitting limits for direct-head neural comparisons. Compare achieved training facts too.",
+      "CNN prediction artifacts from supervised_fusion and ecg_cnn contain direct-head probabilities. Non-supervised waveform strategies use a train-fitted joint linear probe; do not conflate these protocols. Demographics-only conventional prediction remains available.",
+      "Raw lead scaling is fitted on training recordings/timepoints per task. All 21,388 eligible recordings are retained; test waveforms/outcomes are excluded from model selection. No new waveform copy, pretrained weights or historical trained embeddings.",
+      "Demographic modality contains age, sex and age/sex missingness flags, training-imputed and scaled. Ages over 89 are deidentified/unknown, not literal ages. Descriptors and demographic transforms are train-fitted where applicable.",
+      "Five diagnostic superclass labels are multilabel: NORM, MI, STTC, CD, HYP. The key-presence mapping matches Project 3, including unknown-confidence SCP keys; recordings with no recognized diagnostic annotation are excluded.",
+      "Official patient-disjoint folds 1-8 are training; fold9 validation; fold10 test. Test outcome cells are blank and must remain excluded from planning, review and method selection.",
+      "ECG-only, demographics-only and combined predictions must use identical validation IDs and label rules. Prefer matched model/evaluation protocols; a joint-network branch probe is not an independently trained unimodal neural baseline.",
+      "Per-label AUROC/AP are undefined without both classes and excluded from their defined-label macro means. F1 uses the declared fixed threshold. Grouped uncertainty uses patient units where appropriate.",
+      "Optional patient-cluster bootstrap supports macro AUROC/AP/F1 and label-specific metrics with paired model differences. Prespecify contrast direction; default1000 replicates. A CI containing zero does not establish equivalence. Optional covariate subgroup summaries are descriptive and support guarded. Final test access is separately controlled after a lock and never part of development review or revision.",
+      "Test exposure: The official PTB-XL test partition was previously examined in Project3; future locked evaluation must disclose that exposure and cannot claim pristine independent confirmation. Test outcomes and metrics remain unavailable during development.",
+      "Use the full eligible training/validation cohort. Make fresh central decisions from this request, inspection and capabilities. Historical plans/results/checkpoints are excluded. Prespecify one primary metric before execution and preserve it across the sole permitted revision. Image support for the configured model alias is not live certified; bounded structured-only fallback uses the existing retry budget."
+    ],
+    "evaluation_annotations": null,
+    "evaluation_metadata_path": "${BIOS774_DATA_ROOT}/annotations/ptbxl_evaluation/metadata.csv",
+    "evaluation_metadata_id_column": "sample_id",
+    "evaluation_group_columns": [
+      "age",
+      "sex",
+      "age_missing",
+      "sex_missing"
+    ]
+  },
+  "scientific_objective": "Develop and evaluate predictive models for the five PTB-XL cardiovascular diagnostic superclasses using ECG measurements and available demographic information. Assess predictive performance and determine whether combining ECG and demographic information provides incremental predictive benefit relative to appropriate unimodal and conventional reference models. Preserve multilabel outcomes and patient-disjoint official development partitions.",
+  "output_root": "outputs/final/ptbxl",
+  "seed": 42,
+  "resources": {
+    "cpus": 4,
+    "memory_mb": 16384,
+    "wall_seconds": 43200.0,
+    "gpu_count": 1
+  },
+  "llm": {
+    "model": "gpt-5.6-sol",
+    "timeout_seconds": 600.0,
+    "max_output_tokens": 24000,
+    "reasoning_effort": "medium"
+  },
+  "token_policy": {
+    "compact": true,
+    "planner": {
+      "max_output_tokens": 24000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 40000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "revision_planner": {
+      "max_output_tokens": 24000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 80000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "specialist": {
+      "max_output_tokens": 4000,
+      "incomplete_retry_max_output_tokens": null,
+      "max_context_chars": 24000,
+      "allow_essential_context_expansion": false,
+      "reasoning_effort": "medium"
+    },
+    "reviewer": {
+      "max_output_tokens": 16000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 70000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "max_total_tokens": null,
+    "max_estimated_cost_usd": null,
+    "input_usd_per_million": 4.0,
+    "output_usd_per_million": 20.0,
+    "cached_input_usd_per_million": 0.4,
+    "cache_write_usd_per_million": 5.0,
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol (checked 2026-11-27; published promotion through 2026-11-30; cached reads $0.40/M, cache writes $5/M; estimate only)"
+  },
+  "orchestration": {
+    "mode": "centralized",
+    "specialist_planners": {
+      "project1": true,
+      "project2": true,
+      "project3": true
+    },
+    "specialist_reviewers": false,
+    "specialist_max_revisions": 0,
+    "central_max_iterations": 2
+  },
+  "report_style": "scientific",
+  "report_title": "ECG and Demographic Models for Cardiovascular Diagnosis: A PTB-XL Comparison",
+  "allow_historical_inputs": false,
+  "max_revisions": 1,
+  "max_api_calls": 8,
+  "report_stem": "generated_report_2",
+  "render_pdf": true,
+  "slurm_wall_seconds": 57600,
+  "initial_iteration_fraction": 0.65,
+  "finalization_reserve_seconds": 600.0,
+  "require_selection_metric": true,
+  "require_decision_explanations": true,
+  "review_images": true,
+  "review_max_images": 3
+}

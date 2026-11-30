@@ -1,0 +1,50 @@
+{
+  "objective_interpretation": "Estimate binary prediction performance in an independent validation population.",
+  "analytical_challenges": [
+    "Missing predictors require train-only imputation.",
+    "Repeated patients require group-disjoint partitions."
+  ],
+  "method_justification": "Fit median imputation and scaling on training rows, then use fixed logistic regression for a simple baseline.",
+  "objective_coverage": "Validation AUROC, average precision and F1 quantify predictive discrimination at a fixed protocol.",
+  "limitations": [
+    "Synthetic demonstration; not evidence of live LLM autonomy or clinical performance."
+  ],
+  "tasks": [
+    {
+      "task_id": "prepare",
+      "module_id": "preprocessing",
+      "depends_on": [],
+      "input_modalities": [
+        "table"
+      ],
+      "decision_owner": "central",
+      "rationale": "Use a simple reproducible method appropriate for the stated scientific objective.",
+      "parameters": {
+        "method": "median_standard"
+      },
+      "resources": {
+        "wall_seconds": 45,
+        "memory_mb": 512
+      }
+    },
+    {
+      "task_id": "predict",
+      "module_id": "classification",
+      "depends_on": [
+        "prepare"
+      ],
+      "input_modalities": [
+        "table"
+      ],
+      "decision_owner": "central",
+      "rationale": "Use a simple reproducible method appropriate for the stated scientific objective.",
+      "parameters": {
+        "method": "logistic_regression"
+      },
+      "resources": {
+        "wall_seconds": 45,
+        "memory_mb": 512
+      }
+    }
+  ]
+}

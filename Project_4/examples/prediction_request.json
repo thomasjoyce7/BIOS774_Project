@@ -1,0 +1,33 @@
+{
+  "dataset": {
+    "dataset_id": "synthetic_paired_demo",
+    "modalities": [
+      {
+        "name": "table",
+        "kind": "tabular",
+        "format": "csv",
+        "path": "data/synthetic.csv",
+        "feature_columns": [
+          "x1",
+          "x2",
+          "x3"
+        ]
+      }
+    ],
+    "metadata_path": "data/synthetic.csv",
+    "group_column": "patient",
+    "split_column": "split",
+    "batch_column": "batch",
+    "target": {
+      "kind": "binary",
+      "columns": [
+        "y"
+      ]
+    }
+  },
+  "scientific_objective": "Predict the binary outcome using numerical features with patient-disjoint validation.",
+  "resources": {
+    "wall_seconds": 120,
+    "memory_mb": 512
+  }
+}

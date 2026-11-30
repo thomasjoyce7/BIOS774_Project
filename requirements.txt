@@ -1,0 +1,7 @@
+# Shared Python 3.11+ environment for all four source trees.
+-r Project_1/requirements.txt
+-r Project_1/requirements-pdf.txt
+-r Project_2/requirements.txt
+-r Project_3/requirements-agent.txt
+-r Project_4/requirements.txt
+PyYAML>=6,<7

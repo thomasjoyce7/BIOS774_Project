@@ -1,0 +1,4 @@
+# Optional worker environment; not needed for the classical Phase 1/2 paths.
+-r requirements.txt
+torch>=2.2,<3
+Pillow>=10,<14

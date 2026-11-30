@@ -1,0 +1,150 @@
+{
+  "dataset": {
+    "schema_version": "1.0",
+    "dataset_id": "mimic_phase11",
+    "display_name": "MIMIC-IV Demo",
+    "loader_id": "aligned_numeric",
+    "modalities": [
+      {
+        "name": "patients",
+        "kind": "tabular",
+        "stage": "raw",
+        "format": "csv",
+        "path": "${BIOS774_DATA_ROOT}/final_inputs/mimic_patients.csv",
+        "feature_columns": [
+          "age_at_admission",
+          "gender",
+          "admission_type",
+          "insurance",
+          "race",
+          "marital_status",
+          "discharge_location",
+          "length_of_stay_days"
+        ],
+        "id_column": "sample_id",
+        "ids_path": null,
+        "array_key": "X",
+        "image_size": 32,
+        "max_features": 512,
+        "feature_types": {
+          "age_at_admission": "continuous",
+          "gender": "categorical",
+          "admission_type": "categorical",
+          "insurance": "categorical",
+          "race": "categorical",
+          "marital_status": "categorical",
+          "discharge_location": "categorical",
+          "length_of_stay_days": "continuous"
+        },
+        "sampling_frequency": null,
+        "lead_names": [],
+        "count_assay": null,
+        "representation_group": null,
+        "preprocessing_history": ""
+      }
+    ],
+    "metadata_path": "${BIOS774_DATA_ROOT}/final_inputs/mimic_metadata.csv",
+    "id_column": "sample_id",
+    "group_column": "subject_id",
+    "split_column": "partition",
+    "batch_column": null,
+    "target": {
+      "kind": "none",
+      "columns": []
+    },
+    "validation_fraction": 0.25,
+    "preparation_manifest_path": "${BIOS774_DATA_ROOT}/final_inputs/mimic_manifest.json",
+    "paired_image_text_root": null,
+    "frozen_feature_cache_root": null,
+    "pretrained_cache_root": null,
+    "auxiliary_annotations_path": null,
+    "auxiliary_mapping_path": null,
+    "auxiliary_annotation_provenance": "",
+    "analysis_notes": [
+      "MIMIC-IV Demo v2.2: 100 patients, 275 admissions, one earliest usable admission per patient. Existing 70/15/15 patient-level partitions preserved. Two numerical and six categorical features; patient/admission identifiers are excluded. This demonstration cohort cannot establish population representativeness, clinical utility, causal effects or formal privacy.",
+      "Age is approximate/deidentified at old ages; length of stay is measured in days. Genuine empty fields are missing; explicit nonresponse labels remain categorical. Rare/unseen held-out categories retain their recorded definitions. Protected test results are excluded."
+    ],
+    "evaluation_annotations": null,
+    "evaluation_metadata_path": null,
+    "evaluation_metadata_id_column": "sample_id",
+    "evaluation_group_columns": []
+  },
+  "scientific_objective": "Characterize the demographic and clinical heterogeneity of patients in the MIMIC-IV Demo dataset. Generate synthetic patient records and assess how well they preserve the statistical characteristics and population structure of the original data. Evaluate the effectiveness of generative modeling for missing-data imputation.",
+  "output_root": "outputs/final/mimic",
+  "seed": 42,
+  "resources": {
+    "cpus": 1,
+    "memory_mb": 4096,
+    "wall_seconds": 7200.0,
+    "gpu_count": 0
+  },
+  "llm": {
+    "model": "gpt-5.6-sol",
+    "timeout_seconds": 600.0,
+    "max_output_tokens": 24000,
+    "reasoning_effort": "medium"
+  },
+  "token_policy": {
+    "compact": true,
+    "planner": {
+      "max_output_tokens": 24000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 40000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "revision_planner": {
+      "max_output_tokens": 24000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 80000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "specialist": {
+      "max_output_tokens": 4000,
+      "incomplete_retry_max_output_tokens": null,
+      "max_context_chars": 24000,
+      "allow_essential_context_expansion": false,
+      "reasoning_effort": "medium"
+    },
+    "reviewer": {
+      "max_output_tokens": 16000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 70000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "max_total_tokens": null,
+    "max_estimated_cost_usd": null,
+    "input_usd_per_million": 4.0,
+    "output_usd_per_million": 20.0,
+    "cached_input_usd_per_million": 0.4,
+    "cache_write_usd_per_million": 5.0,
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol (checked 2026-11-27; published promotion through 2026-11-30; cached reads $0.40/M, cache writes $5/M; estimate only)"
+  },
+  "orchestration": {
+    "mode": "centralized",
+    "specialist_planners": {
+      "project1": true,
+      "project2": true,
+      "project3": true
+    },
+    "specialist_reviewers": false,
+    "specialist_max_revisions": 0,
+    "central_max_iterations": 2
+  },
+  "report_style": "scientific",
+  "report_title": "Synthetic Patient Records, Conditional Imputation, and Population Structure",
+  "allow_historical_inputs": false,
+  "max_revisions": 1,
+  "max_api_calls": 8,
+  "report_stem": "generated_report_4",
+  "render_pdf": true,
+  "slurm_wall_seconds": 10800,
+  "initial_iteration_fraction": 0.48,
+  "finalization_reserve_seconds": 600.0,
+  "require_selection_metric": true,
+  "require_decision_explanations": true,
+  "review_images": true,
+  "review_max_images": 3
+}

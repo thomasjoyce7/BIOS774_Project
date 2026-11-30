@@ -1,0 +1,3 @@
+# Optional presentation dependencies; Markdown reporting does not require these.
+reportlab>=4.2,<5
+markdown-it-py>=3,<5

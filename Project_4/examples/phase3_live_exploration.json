@@ -1,0 +1,45 @@
+{
+  "dataset": {
+    "dataset_id": "synthetic_paired_demo",
+    "modalities": [
+      {
+        "name": "table",
+        "kind": "tabular",
+        "format": "csv",
+        "path": "data/synthetic.csv",
+        "feature_columns": [
+          "x1",
+          "x2",
+          "x3"
+        ]
+      }
+    ],
+    "metadata_path": "data/synthetic.csv",
+    "group_column": "patient",
+    "split_column": "split",
+    "batch_column": "batch",
+    "target": {
+      "kind": "binary",
+      "columns": [
+        "y"
+      ]
+    }
+  },
+  "scientific_objective": "Explore dominant variation in the training numerical features using a two-dimensional visualization.",
+  "resources": {
+    "cpus": 2,
+    "memory_mb": 4096,
+    "wall_seconds": 360
+  },
+  "output_root": "outputs/phase3_live/exploration",
+  "max_revisions": 1,
+  "max_api_calls": 4,
+  "render_pdf": true,
+  "report_stem": "synthetic_exploration",
+  "llm": {
+    "model": "gpt-5.6-sol",
+    "timeout_seconds": 110,
+    "max_output_tokens": 16000,
+    "reasoning_effort": "low"
+  }
+}

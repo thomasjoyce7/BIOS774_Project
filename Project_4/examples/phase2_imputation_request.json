@@ -1,0 +1,34 @@
+{
+  "dataset": {
+    "dataset_id": "synthetic_paired_demo",
+    "modalities": [
+      {
+        "name": "table",
+        "kind": "tabular",
+        "format": "csv",
+        "path": "data/synthetic.csv",
+        "feature_columns": [
+          "x1",
+          "x2",
+          "x3"
+        ]
+      }
+    ],
+    "metadata_path": "data/synthetic.csv",
+    "group_column": "patient",
+    "split_column": "split",
+    "batch_column": "batch",
+    "target": {
+      "kind": "binary",
+      "columns": [
+        "y"
+      ]
+    }
+  },
+  "scientific_objective": "Assess whether fresh generative imputation changes validation prediction relative to conventional imputation.",
+  "resources": {
+    "wall_seconds": 300,
+    "memory_mb": 1024
+  },
+  "output_root": "outputs/phase2_runs"
+}

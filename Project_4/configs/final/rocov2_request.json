@@ -1,0 +1,151 @@
+{
+  "dataset": {
+    "schema_version": "1.0",
+    "dataset_id": "roco_phase11",
+    "display_name": "ROCOv2",
+    "loader_id": "aligned_numeric",
+    "modalities": [
+      {
+        "name": "image",
+        "kind": "representation",
+        "stage": "preprocessed",
+        "format": "npy",
+        "path": "${BIOS774_DATA_ROOT}/final_inputs/roco_image.npy",
+        "feature_columns": [],
+        "id_column": "sample_id",
+        "ids_path": "${BIOS774_DATA_ROOT}/final_inputs/roco_ids.csv",
+        "array_key": "X",
+        "image_size": 32,
+        "max_features": 512,
+        "feature_types": {},
+        "sampling_frequency": null,
+        "lead_names": [],
+        "count_assay": null,
+        "representation_group": "image",
+        "preprocessing_history": "Frozen task-independent ImageNet ResNet18 512-dimensional image backbone; no task-trained projection. Full eligible original train/validation pools."
+      },
+      {
+        "name": "text",
+        "kind": "representation",
+        "stage": "preprocessed",
+        "format": "npy",
+        "path": "${BIOS774_DATA_ROOT}/final_inputs/roco_text.npy",
+        "feature_columns": [],
+        "id_column": "sample_id",
+        "ids_path": "${BIOS774_DATA_ROOT}/final_inputs/roco_ids.csv",
+        "array_key": "X",
+        "image_size": 32,
+        "max_features": 512,
+        "feature_types": {},
+        "sampling_frequency": null,
+        "lead_names": [],
+        "count_assay": null,
+        "representation_group": "text",
+        "preprocessing_history": "Frozen task-independent general-English DistilBERT 768-dimensional text backbone; no task-trained projection. Full eligible original train/validation pools."
+      }
+    ],
+    "metadata_path": "${BIOS774_DATA_ROOT}/final_inputs/roco_metadata.csv",
+    "id_column": "sample_id",
+    "group_column": null,
+    "split_column": "partition",
+    "batch_column": null,
+    "target": {
+      "kind": "none",
+      "columns": []
+    },
+    "validation_fraction": 0.25,
+    "preparation_manifest_path": "${BIOS774_DATA_ROOT}/final_inputs/roco_manifest.json",
+    "paired_image_text_root": "${BIOS774_DATA_ROOT}/rocov2",
+    "frozen_feature_cache_root": "${BIOS774_DATA_ROOT}/compatible_frozen_features",
+    "pretrained_cache_root": "${BIOS774_DATA_ROOT}/pretrained_cache",
+    "auxiliary_annotations_path": "${BIOS774_DATA_ROOT}/final_inputs/roco_concepts.csv",
+    "auxiliary_mapping_path": "${BIOS774_DATA_ROOT}/rocov2/cui_mapping.csv",
+    "auxiliary_annotation_provenance": "ROCOv2 local Zenodo source description: manual modality/anatomy/direction concepts curated and evaluated by a radiologist; semicolon-delimited multilabel CUIs preserved. General medical concepts can be caption-derived; no independent clinical outcomes. Evaluation only.",
+    "analysis_notes": [
+      "Official eligible partitions: 59958 training and 9903 validation pairs. One empty validation caption was excluded; supplied pretrained features are task-independent frozen ImageNet ResNet18 and generic-English DistilBERT mean-pooled embeddings; original paired archives/captions and offline weights are registered.",
+      "Preparation measured 44 normalized captions shared by train/validation, no shared train/validation publications, and 4417 shared validation/test publications. Patient identity and perceptual near-duplicates are unmeasured. Protected test results are excluded from planning/review and evaluation."
+    ],
+    "evaluation_annotations": null,
+    "evaluation_metadata_path": null,
+    "evaluation_metadata_id_column": "sample_id",
+    "evaluation_group_columns": []
+  },
+  "scientific_objective": "Learn multimodal representations of radiology images and their corresponding text captions in the ROCOv2 dataset. Evaluate their suitability for bidirectional image-text retrieval and investigate whether multimodal integration improves the characterization of underlying radiological patterns compared with individual modalities.",
+  "output_root": "outputs/final/rocov2",
+  "seed": 42,
+  "resources": {
+    "cpus": 4,
+    "memory_mb": 32768,
+    "wall_seconds": 72000.0,
+    "gpu_count": 1
+  },
+  "llm": {
+    "model": "gpt-5.6-sol",
+    "timeout_seconds": 600.0,
+    "max_output_tokens": 24000,
+    "reasoning_effort": "medium"
+  },
+  "token_policy": {
+    "compact": true,
+    "planner": {
+      "max_output_tokens": 24000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 40000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "revision_planner": {
+      "max_output_tokens": 24000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 80000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "specialist": {
+      "max_output_tokens": 4000,
+      "incomplete_retry_max_output_tokens": null,
+      "max_context_chars": 24000,
+      "allow_essential_context_expansion": false,
+      "reasoning_effort": "medium"
+    },
+    "reviewer": {
+      "max_output_tokens": 16000,
+      "incomplete_retry_max_output_tokens": 32000,
+      "max_context_chars": 70000,
+      "allow_essential_context_expansion": true,
+      "reasoning_effort": "medium"
+    },
+    "max_total_tokens": null,
+    "max_estimated_cost_usd": null,
+    "input_usd_per_million": 4.0,
+    "output_usd_per_million": 20.0,
+    "cached_input_usd_per_million": 0.4,
+    "cache_write_usd_per_million": 5.0,
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5.6-sol (checked 2026-11-27; published promotion through 2026-11-30; cached reads $0.40/M, cache writes $5/M; estimate only)"
+  },
+  "orchestration": {
+    "mode": "centralized",
+    "specialist_planners": {
+      "project1": true,
+      "project2": true,
+      "project3": true
+    },
+    "specialist_reviewers": false,
+    "specialist_max_revisions": 0,
+    "central_max_iterations": 2
+  },
+  "report_style": "scientific",
+  "report_title": "Multimodal Radiology Representations and Dataset Structure",
+  "allow_historical_inputs": false,
+  "max_revisions": 1,
+  "max_api_calls": 8,
+  "report_stem": "generated_report_3",
+  "render_pdf": true,
+  "slurm_wall_seconds": 86400,
+  "initial_iteration_fraction": 0.48,
+  "finalization_reserve_seconds": 1800.0,
+  "require_selection_metric": true,
+  "require_decision_explanations": true,
+  "review_images": true,
+  "review_max_images": 3
+}

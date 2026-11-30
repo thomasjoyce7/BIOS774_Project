@@ -1,0 +1,30 @@
+{
+  "objective_interpretation": "Explore dominant variation of the training predictors.",
+  "analytical_challenges": [
+    "Numerical features differ in scale and include missing observations."
+  ],
+  "method_justification": "Delegate fresh centrally selected PCA to the original Project 1 computational functions.",
+  "objective_coverage": "A training PCA plot and variance/reconstruction diagnostics address the exploratory question.",
+  "limitations": [
+    "No claim of predictive validation, clinical relevance, or live LLM autonomy."
+  ],
+  "tasks": [
+    {
+      "task_id": "explore",
+      "module_id": "project1_eda",
+      "depends_on": [],
+      "input_modalities": [
+        "table"
+      ],
+      "decision_owner": "central",
+      "rationale": "Use a simple reproducible method appropriate for the stated scientific objective.",
+      "parameters": {
+        "method": "pca"
+      },
+      "resources": {
+        "wall_seconds": 45,
+        "memory_mb": 512
+      }
+    }
+  ]
+}

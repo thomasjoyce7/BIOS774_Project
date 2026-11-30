@@ -1,0 +1,82 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*secrets*.json
+*.local.json
+# Python, environments, caches, build products
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv*/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+.cache/
+.ipynb_checkpoints/
+# Data, pretrained weights and numerical artifacts
+**/data/
+**/datasets/
+**/checkpoints/
+**/pretrained_cache/
+**/frozen_features/
+**/embeddings/
+*.npy
+*.npz
+*.h5
+*.h5ad
+*.hdf5
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.dat
+*.hea
+*.csv
+*.tsv
+*.jpg
+*.jpeg
+*.png
+*.dcm
+*.nii*
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+# Runs, training output and scheduler logs
+**/outputs/
+**/runs/
+**/logs/
+*.log
+*.out
+*.err
+slurm-*
+*.tmp
+*.swp
+.DS_Store
+# Only the three finalized PDF deliverables belong in this submission.
+*.pdf
+!AI_Generated_Reports/generated_report_1.pdf
+!AI_Generated_Reports/generated_report_2.pdf
+!AI_Generated_Reports/generated_report_3.pdf
+# Small authored synthetic fixture required by tests and offline examples.
+!Project_4/examples/data/
+!Project_4/examples/data/synthetic.csv
+# Track Python preparation scripts while keeping data assets ignored.
+!Project_4/scripts/data/
+!Project_4/scripts/data/*.py

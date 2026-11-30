@@ -1,0 +1,2 @@
+# Optional: API connection check and future agent API integration.
+openai>=2,<4
