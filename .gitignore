@@ -51,6 +51,7 @@ dist/
 *.jpg
 *.jpeg
 *.png
+!Project_4/figures/system_architecture.png
 *.dcm
 *.nii*
 *.zip
@@ -80,3 +81,6 @@ slurm-*
 # Track Python preparation scripts while keeping data assets ignored.
 !Project_4/scripts/data/
 !Project_4/scripts/data/*.py
+# Local preparation records
+/SOURCE_MANIFEST.json
+/VALIDATION.md
